@@ -237,5 +237,5 @@ async def async_unload_entry(hass, config):
     ecu = hass.data[DOMAIN].get("ecu")
     ecu.stop_query()
     if unload_ok:
-        hass.data[DOMAIN].pop(config.entry_id)
+        hass.data.pop(DOMAIN, None)
     return unload_ok
